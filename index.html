@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cuenta atrás</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --orange-main: #ea580c;
+    }
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--orange-main);
+      color:#ffffff;
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .card{
+      width:min(920px, 100%);
+      background: rgba(255,255,255,0.92);
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.25);
+    }
+
+    /* Imagen centrada */
+    .hero{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+      background:#ffffff;
+    }
+    .hero img{
+      display:block;
+      max-width:100%;
+      height:auto;
+      max-height:52vh;
+      object-fit:contain;
+    }
+
+    .content{
+      padding:22px 22px 26px;
+      color:#2b1a0f;
+    }
+    .phrase{
+      font-size: clamp(20px, 2.6vw, 30px);
+      font-weight: 800;
+      margin: 0 0 18px;
+      text-align:center;
+      color:#2b1a0f;
+    }
+
+    .countdown{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+    }
+    .box{
+      background:#fff7ed;
+      border-radius:18px;
+      padding:14px 12px;
+      text-align:center;
+    }
+    .num{
+      font-size: clamp(26px, 4.5vw, 44px);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--orange-main);
+    }
+    .label{
+      margin-top:6px;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color:#7c2d12;
+    }
+    .done{
+      margin-top:14px;
+      font-weight:800;
+      display:none;
+      text-align:center;
+      color: var(--orange-main);
+    }
+
+    /* Optimizado para móvil (QR) */
+    @media (max-width:520px){
+      body{ padding:14px; }
+      .card{ border-radius:18px; }
+      .hero{ padding:14px; }
+      .hero img{ max-height:42vh; }
+      .content{ padding:16px 14px 18px; }
+      .countdown{ grid-template-columns: repeat(2, 1fr); gap:10px; }
+      .box{ border-radius:16px; padding:12px 10px; }
+      .label{ font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="hero">
+      <img src="imagen.png" alt="Imagen" />
+    </div>
+
+    <div class="content">
+      <p class="phrase">Paso corto, mirada lejana.</p>
+
+      <section class="countdown" aria-label="Cuenta atrás">
+        <div class="box"><div class="num" id="d">—</div><div class="label">Días</div></div>
+        <div class="box"><div class="num" id="h">—</div><div class="label">Horas</div></div>
+        <div class="box"><div class="num" id="m">—</div><div class="label">Minutos</div></div>
+        <div class="box"><div class="num" id="s">—</div><div class="label">Segundos</div></div>
+      </section>
+
+      <div class="done" id="done">¡Ya es 25 de diciembre de 2025!</div>
+    </div>
+  </main>
+
+  <script>
+    const targetUTC = Date.UTC(2025, 11, 24, 23, 0, 0);
+
+    const elD = document.getElementById("d");
+    const elH = document.getElementById("h");
+    const elM = document.getElementById("m");
+    const elS = document.getElementById("s");
+    const elDone = document.getElementById("done");
+
+    function pad2(n){ return String(n).padStart(2, "0"); }
+
+    function tick(){
+      const now = Date.now();
+      const diff = targetUTC - now;
+
+      if (diff <= 0){
+        elD.textContent = "0";
+        elH.textContent = "00";
+        elM.textContent = "00";
+        elS.textContent = "00";
+        elDone.style.display = "block";
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      elD.textContent = String(days);
+      elH.textContent = pad2(hours);
+      elM.textContent = pad2(minutes);
+      elS.textContent = pad2(seconds);
+      elDone.style.display = "none";
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
